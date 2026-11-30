@@ -1,8 +1,10 @@
 # 亞里斯王物語（アレス王の物語）遊戲資料站
 
-**The Story of King Aress** 中文遊戲資料與攻略整理，收錄《亞里斯王物語》的劇情、角色、敵人、裝備、道具、魔法、職系、種族、商店、地圖與戰鬥資訊。
+[日本語の README](README.ja.md)
 
-瀏覽網站：**[亞里斯王物語（アレス王の物語）遊戲資料站](https://catchtest.github.io/AressGameArchive/)**
+**The Story of King Aress** 遊戲資料與攻略整理，提供繁體中文與日文版本，收錄《亞里斯王物語》的劇情、角色、敵人、裝備、道具、魔法、職系、種族、商店、地圖與戰鬥資訊。
+
+瀏覽網站　[繁體中文版](https://catchtest.github.io/AressGameArchive/) · [日本語版](https://catchtest.github.io/AressGameArchive/ja/)
 
 ## 網站內容
 
