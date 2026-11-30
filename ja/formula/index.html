@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="ja"><head><base href="../">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="《アレス王の物語》計算式。表示能力値、基礎能力、レベルアップ補正、命中、会心、物理・魔法ダメージ、遠距離攻撃、経験値、所持金の計算式。">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link id="canonicalLink" rel="canonical" href="https://catchtest.github.io/AressGameArchive/ja/formula/">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="アレス王の物語 攻略・データ集">
+  <meta property="og:title" content="計算式｜アレス王の物語 攻略・データ集">
+  <meta property="og:description" content="《アレス王の物語》計算式。表示能力値、基礎能力、レベルアップ補正、命中、会心、物理・魔法ダメージ、遠距離攻撃、経験値、所持金の計算式。">
+  <meta property="og:url" content="https://catchtest.github.io/AressGameArchive/ja/formula/">
+  <meta property="og:image" content="https://catchtest.github.io/AressGameArchive/ja/assets/scenes/SEEN59.webp">
+  <meta property="og:image:alt" content="アレス王の物語の主な登場人物">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="計算式｜アレス王の物語 攻略・データ集">
+  <meta name="twitter:description" content="《アレス王の物語》計算式。表示能力値、基礎能力、レベルアップ補正、命中、会心、物理・魔法ダメージ、遠距離攻撃、経験値、所持金の計算式。">
+  <meta name="twitter:image" content="https://catchtest.github.io/AressGameArchive/ja/assets/scenes/SEEN59.webp">
+  <title>計算式｜アレス王の物語 攻略・データ集</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png?v=04d3b7581421">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@600&amp;display=swap&amp;text=%201234%E3%81%AE%E3%82%8A%E3%82%A1%E3%82%A2%E3%82%A4%E3%82%A6%E3%82%A7%E3%82%AA%E3%82%AB%E3%82%AC%E3%82%AD%E3%82%AF%E3%82%B0%E3%82%B4%E3%82%B7%E3%82%B8%E3%82%B9%E3%82%BB%E3%82%BD%E3%82%BE%E3%82%BF%E3%83%80%E3%83%81%E3%83%83%E3%83%86%E3%83%87%E3%83%88%E3%83%89%E3%83%8A%E3%83%8B%E3%83%8C%E3%83%8D%E3%83%90%E3%83%91%E3%83%95%E3%83%96%E3%83%97%E3%83%9F%E3%83%A0%E3%83%A7%E3%83%A9%E3%83%AA%E3%83%AB%E3%83%AC%E3%83%AD%E3%83%B3%E3%83%B4%E3%83%BC%E4%B8%8B%E4%B8%98%E4%BA%BA%E4%BB%A3%E4%BC%9D%E5%82%99%E5%85%A5%E5%8D%97%E5%8E%9F%E5%8F%A3%E5%8F%A4%E5%9B%B3%E5%9B%BD%E5%9C%B0%E5%9F%8E%E5%A0%B4%E5%A2%83%E5%A4%96%E5%B0%8F%E5%B1%8B%E5%B1%B1%E5%B2%A9%E5%B3%A0%E5%B3%B6%E5%B7%9D%E5%B7%A3%E5%B9%B3%E5%BC%8F%E6%88%A6%E6%88%B0%E6%89%8B%E6%94%BB%E6%95%B5%E6%97%8F%E6%9D%91%E6%A3%AE%E6%A5%AD%E6%A9%8B%E6%AE%BF%E6%B0%B4%E6%B2%BC%E6%B3%95%E6%B4%9E%E6%B8%AF%E6%B9%96%E6%BC%A0%E7%81%AB%E7%89%A9%E7%94%BA%E7%95%A5%E7%99%BB%E7%9B%97%E7%A0%82%E7%A0%A6%E7%A5%9E%E7%A8%AE%E7%AA%9F%E7%AB%9C%E7%AB%AF%E7%AE%97%E7%B7%A8%E8%81%B7%E8%89%B2%E8%A1%97%E8%A3%85%E8%A4%87%E8%A8%88%E8%AA%AC%E8%B0%B7%E8%B3%8A%E8%B5%A4%E9%81%93%E9%83%8A%E9%87%8D%E9%87%91%E9%96%80%E9%96%93%E9%9B%86%E9%A0%86%E9%A4%A8%E9%AC%A5%E9%AD%94%E9%BB%84%EF%BC%88%EF%BC%89">
+  <link rel="stylesheet" href="assets/site.css?v=2cc5e74beb08">
+<link rel="alternate" hreflang="zh-Hant" href="https://catchtest.github.io/AressGameArchive/formula/"><link rel="alternate" hreflang="ja" href="https://catchtest.github.io/AressGameArchive/ja/formula/"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"計算式｜アレス王の物語 攻略・データ集","description":"《アレス王の物語》計算式。表示能力値、基礎能力、レベルアップ補正、命中、会心、物理・魔法ダメージ、遠距離攻撃、経験値、所持金の計算式。","url":"https://catchtest.github.io/AressGameArchive/ja/formula/","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"アレス王の物語 攻略・データ集","url":"https://catchtest.github.io/AressGameArchive/ja/"}}</script></head>
+<body data-page-section="settings" data-page-setting="formula" class="" data-section="settings" data-seo-route="{&quot;path&quot;:&quot;formula/&quot;,&quot;label&quot;:&quot;計算式&quot;,&quot;section&quot;:&quot;settings&quot;,&quot;setting&quot;:&quot;formula&quot;,&quot;page&quot;:&quot;formula/&quot;,&quot;url&quot;:&quot;formula/&quot;}"><div class="app"><aside id="sidebar"><button id="toggleSidebar" class="sidebar-toggle" aria-controls="sidebar" aria-expanded="true" title="サイドバーを閉じる">‹</button><a id="homeLink" class="brand" href="./" aria-label="トップへ戻る" data-seo-link=""><span class="brand-english">The Story of<br><strong>King Aress</strong></span></a><div class="subtitle">アレス王の物語 攻略・データ集</div><nav id="storyCategories" class="story-categories btn-group" aria-label="ストーリー分類" hidden=""><a data-story-group="main" class="selected seo-link" aria-pressed="true" href="story/" data-seo-link="">メインストーリー</a><a data-story-group="side" aria-pressed="false" class="seo-link" href="story/?event=71&amp;group=side" data-seo-link="">各地のイベント</a></nav><nav id="battleCategories" class="story-categories btn-group" aria-label="戦闘の分類" hidden=""><a data-battle-group="main" class="selected seo-link" aria-pressed="true" href="battles/" data-seo-link="">メインストーリーの戦闘</a><a data-battle-group="repeat" aria-pressed="false" class="seo-link" href="battles/?field=FLD044.DAT" data-seo-link="">繰り返し戦闘</a></nav><div id="eventList" aria-label="ストーリーと地名の一覧"><a class="event sidebar-filter seo-link" data-formula-anchor="formula-display" href="formula/#formula-display" data-seo-link=""><span>表示能力値</span></a><a class="event sidebar-filter seo-link" data-formula-anchor="formula-abilities" href="formula/#formula-abilities" data-seo-link=""><span>基礎能力</span></a><a class="event sidebar-filter seo-link" data-formula-anchor="formula-leveling" href="formula/#formula-leveling" data-seo-link=""><span>レベルアップ時の能力上昇</span></a><a class="event sidebar-filter seo-link" data-formula-anchor="formula-damage" href="formula/#formula-damage" data-seo-link=""><span>戦闘ダメージの計算</span></a><a class="event sidebar-filter seo-link" data-formula-anchor="formula-experience" href="formula/#formula-experience" data-seo-link=""><span>経験値と所持金</span></a></div></aside>
+<main><header class="top-banner"><nav id="mainNav" class="site-nav" aria-label="サイトメニュー"><a href="flow/" data-section="settings" data-setting-section="flow" class="" data-seo-link="">攻略手順</a><a href="story/" data-section="story" data-seo-link="">ストーリー</a><a href="world/" data-section="world" data-seo-link="">地図</a><a href="shops/" data-section="settings" data-setting-section="shops" class="" data-seo-link="">ショップ</a><a href="battles/" data-section="battles" data-seo-link="">戦闘</a><a href="equipment/" data-section="settings" data-setting-section="equipment" class="" data-seo-link="">装備</a><a href="items/" data-section="settings" data-setting-section="items" class="" data-seo-link="">アイテム</a><a href="characters/" data-section="settings" data-setting-section="characters" class="" data-seo-link="">キャラクター</a><a href="enemies/" data-section="settings" data-setting-section="enemies" class="" data-seo-link="">敵</a><a href="spells/" data-section="settings" data-setting-section="spells" class="" data-seo-link="">魔法</a><a href="classes/" data-section="settings" data-setting-section="classes" class="" data-seo-link="">職業</a><a href="races/" data-section="settings" data-setting-section="races" class="" data-seo-link="">種族</a><a href="formula/" data-section="settings" data-setting-section="formula" class="selected" data-seo-link="">計算式</a><a href="save/" data-section="save" data-seo-link="">セーブデータ編集</a></nav></header><div id="runtimeStatus" role="status" class="dialogue" hidden=""></div>
+<section id="homePanel" class="home-panel" hidden=""><div class="home-hero"><img class="home-scene" src="assets/scenes/SEEN59.webp" alt="アレス王の物語の主な登場人物" fetchpriority="high" decoding="async"><img class="home-title-zh" src="assets/title/TITL_JA.webp" alt="アレス王の物語"><img class="home-title-en" src="assets/title/TITL_007.webp" alt="The Story of King Aress">
+<section id="homeInfo" class="home-info" aria-label="ゲーム情報">
+<a class="language-link" href="../" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a>
+<dl>
+ <div><dt>原題</dt><dd>アレス王の物語</dd></div>
+ <div><dt>開発元</dt><dd>Gust（ガスト）</dd></div>
+ <div><dt>発売日</dt><dd>1994 年 3 月 18 日</dd></div>
+ <div><dt>対応機種</dt><dd>NEC PC-9801</dd></div>
+ <div><dt>ジャンル</dt><dd>ターン制シミュレーションRPG</dd></div>
+ <div><dt>繁体字中国語版</dt><dd>1996 年 · DOS</dd></div>
+ <div><dt>中国語版発売元</dt><dd>松崗電腦</dd></div>
+ <div><dt>サイト制作</dt><dd><a href="https://home.gamer.com.tw/artwork.php?sn=6409243">蕭雲</a></dd></div>
+</dl>
+</section>
+</div></section>
+<div id="storyWorkspace" hidden="">
+<section id="storyPanel"><div class="story-stage"><div class="stage" id="stage" tabindex="0" aria-label="ストーリー画面。クリックまたはスペースキーで進む"><div class="empty-scene" id="emptyScene"><span>The Story of<br><b>King Aress</b></span></div><img id="scene" class="scene" alt="ストーリーの背景" hidden=""><div id="mapBackdrop" class="world-map story-map-backdrop" aria-label="地図の背景" hidden=""></div><div id="conversationLayer" class="conversation-layer"><div id="portraitRow" class="portrait-row" hidden=""><i id="leftFace" class="portrait sprite-image" role="img" aria-label="左側の顔グラフィック" hidden=""></i><i id="rightFace" class="portrait sprite-image" role="img" aria-label="右側の顔グラフィック" hidden=""></i></div><div id="dialogue" class="dialogue" role="button" tabindex="0" aria-label="左クリックまたは → で進む。右クリックまたは ← で戻る" hidden=""><div class="speech"><div id="speaker" class="speaker"></div><div id="body" class="body" aria-live="polite"><div id="dialogueText"></div></div></div></div><div id="rewardPanel" class="reward-panel" hidden=""></div></div><div id="interlude" class="interlude" hidden=""></div><div id="storyBattleLink" class="story-battle-link" hidden=""></div></div></div><div class="story-bottom-bar"><span id="storyProgress" class="story-progress-accessible" role="progressbar" aria-label="この場面の進行状況" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></span><div class="nav"><button id="restart" class="restart-button" title="場面の先頭に戻る（Home キー）" aria-label="場面の先頭に戻る"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="3" height="14" rx="1"></rect><path d="M19 5 8 12 19 19Z"></path></svg></button><div class="story-button-group" role="group" aria-label="ストーリーの操作"><button id="prev" title="前へ" aria-label="前へ">◀</button><button id="next" title="次へ（End キーで最後へ）" aria-label="次へ">▶</button></div></div><div class="story-bottom-status"><div class="condition-banner" id="conditionBanner" role="status"></div></div></div></section></div>
+<section id="settingsPanel" class="settings"><div class="section-heading settings-heading"><h1 id="settingsTitle">計算式</h1><input id="settingsFilter" type="search" placeholder="このカテゴリを検索" aria-label="このカテゴリを検索" hidden=""><div id="shopViewSwitch" class="shop-view-switch btn-group" role="group" aria-label="ショップメニュー" hidden=""><a class="selected seo-link" data-shop-view="products" aria-pressed="true" href="shops/?town=0&amp;shop=products" data-seo-link="">商品</a><a data-shop-view="lottery" aria-pressed="false" class="seo-link" href="shops/?town=0&amp;shop=lottery" data-seo-link="">くじ引き (1,500G)</a></div></div><div id="settingsContent"><section id="flow" hidden=""></section><section id="equipment" hidden=""></section><section id="items" hidden=""></section><section id="characters" hidden=""></section><section id="enemies" hidden=""></section><section id="spells" hidden=""></section><section id="classes" hidden=""></section><section id="races" hidden=""></section><section id="shops" hidden=""></section><section id="formula" data-reference-loaded="true" data-reference-complete="true">
+<section class="formula-section" data-formula-section="" id="formula-display" data-formula-label="表示能力値">
+<h2>表示能力値</h2>
+<div class="formula-card-grid">
+<article class="formula-card"><h3>生命力 <small>HP</small></h3><p>現在耐えられるダメージ量。 0 になると戦闘不能になります。</p><div class="formula-card-equation"><code>体力 × 257</code></div></article>
+<article class="formula-card"><h3>攻撃力 <small>ATK</small></h3><p>物理攻撃の基礎値。力、武器の攻撃力、固定値から求めます。</p><div class="formula-card-equation"><code>19 + 力 × 16 + 装備攻撃力</code></div></article>
+<article class="formula-card"><h3>防御力 <small>DEF</small></h3><p>物理攻撃を軽減する能力。守備、鎧、盾、固定値から求めます。</p><div class="formula-card-equation"><code>59 + 守備 × 8 + 装備防御力</code></div></article>
+<article class="formula-card"><h3>魔力 <small>MTK</small></h3><p>魔法を使うときの能力。知力、魔法、装備補正で決まります。</p><div class="formula-card-equation"><code>15 + ⌊知力 × 魔法 ÷ 16⌋ + 装備魔力</code></div></article>
+<article class="formula-card"><h3>魔法防御力 <small>MDF</small></h3><p>魔法に抵抗する能力。知力、魔法耐性、装備補正で決まります。</p><div class="formula-card-equation"><code>15 + ⌊知力 × 魔法耐性 ÷ 32⌋ + 装備の魔法防御力</code></div></article>
+<article class="formula-card"><h3>移動 <small>MOV</small></h3><p>職業レベルだけで決まる固定値です。マンハッタン距離（Manhattan distance）で計算し、斜め1マスは2マス分です。</p></article>
+<article class="formula-card"><h3>射程 <small>REN</small></h3><p>武器の射程だけで決まります。チェビシェフ距離（Chebyshev distance）で計算し、縦・横・斜めは同じ距離です。</p></article>
+</div>
+<p class="formula-note">⌊x⌋ は小数点以下を切り捨てることを示します。</p>
+</section>
+<section class="formula-section" data-formula-section="" id="formula-abilities" data-formula-label="基礎能力">
+<h2>基礎能力</h2>
+<div class="formula-card-grid formula-ability-grid">
+<article class="formula-card"><h3>体力 <small>PHY</small></h3><p>生命力を決める。</p></article>
+<article class="formula-card"><h3>力 <small>STR</small></h3><p>攻撃力を決める。</p></article>
+<article class="formula-card"><h3>守備 <small>PRO</small></h3><p>防御力を決める。</p></article>
+<article class="formula-card"><h3>知力 <small>INT</small></h3><p>魔力と魔法防御力に影響する。</p></article>
+<article class="formula-card"><h3>敏捷さ <small>DIC</small></h3><p>物理攻撃では攻撃側と防御側の差が命中率に影響する。</p></article>
+<article class="formula-card"><h3>魅力 <small>CAR</small></h3><p>敵の狙われやすさを左右する。一部の敵は魅力が最も低いキャラクターを優先する。</p></article>
+<article class="formula-card"><h3>幸運 <small>LUK</small></h3><p>物理攻撃が会心になる確率を決める。</p></article>
+<article class="formula-card"><h3>魔法 <small>MAG</small></h3><p>知力とともに魔力を決める。</p></article>
+<article class="formula-card"><h3>魔法耐性 <small>AMA</small></h3><p>知力とともに魔法防御力を決める。</p></article>
+</div></section>
+<section class="formula-section" data-formula-section="" id="formula-leveling" data-formula-label="レベルアップ時の能力上昇">
+<h2>レベルアップ時の能力上昇</h2>
+<div class="formula-block"><h3>9つの基礎能力</h3><p>レベルアップ時に、能力ごとに職業と種族の補正を判定する。</p><p><code>上昇量 = 職業の固定成長値 + 種族補正</code></p><p>負の補正でも能力は下がりません。体力の上限は 255，それ以外の8項目の上限は 206。</p></div>
+<div class="formula-block"><h3>職業と種族</h3><p>職業は各能力の固定成長値を決めます。種族補正は低・中・高から抽選し、固定成長値に加えます。本来は幸運が高補正の確率を上げますが、不具合のため、どの補正も確率は3分の1です。</p><p class="formula-related-links"><a data-section="settings" data-setting-view="growth" href="classes/?filter=growth" data-setting-section="classes" class="" data-seo-link="">職業別の能力上昇を見る →</a><a data-section="settings" data-setting-view="growth" href="#races" data-setting-section="races" class="">種族別の能力補正を見る →</a></p></div>
+</section>
+<section class="formula-section" data-formula-section="" id="formula-damage" data-formula-label="戦闘ダメージの計算">
+<h2>戦闘ダメージの計算</h2>
+<p class="formula-note">武器で攻撃するとき、隣接する 1 マスでは通常攻撃を行います。距離が 2 マス以上でも弓兵は通常攻撃を使います。それ以外の遠距離攻撃が可能な武器は、指定の魔法の威力だけを使います。「ランダムな魔法」については、装備一覧に候補となる魔法の最小・最大威力を掲載しています。</p>
+<div class="table-responsive formula-table formula-damage-table"><table><thead><tr><th scope="col">項目</th><th scope="col">物理攻撃（弓兵を含む）</th><th scope="col">魔法</th><th scope="col">遠距離攻撃（弓兵を除く）</th></tr></thead><tbody>
+<tr><th scope="row">命中</th><td><code>攻撃側の敏捷さ ≥ 防御側の敏捷さ：命中率 = 96.19%</code><br><code>攻撃側の敏捷さ &lt; 防御側の敏捷さ：ミスの判定値 = 2500 + 256 × (防御側の敏捷さ − 攻撃側の敏捷さ)</code><br><code>命中率 = (65536 − ミスの判定値) ÷ 65536 × 100%</code><p>差が 1 ポイント開くごとに低下 0.39%。外れた場合はダメージなし。</p></td><td>必中</td><td>必中</td></tr>
+<tr><th scope="row">攻撃値</th><td><code>攻撃値 = 攻撃側の攻撃力 + ⌊⌊攻撃側の攻撃力 ÷ 8⌋ × (3～5) ÷ 4⌋</code></td><td><code>魔法攻撃値 = 魔法の威力 × 32 + ⌊攻撃側の魔力 ÷ 4⌋ + (109～620)</code></td><td><code>遠距離攻撃値 = 武器に対応する魔法の威力 × 32 + ⌊攻撃側の魔力 ÷ 4⌋ + (109～620)</code></td></tr>
+<tr><th scope="row">属性補正</th><td>武器属性が弱点なら対象の防御力を半分にし、耐性があれば2倍にします。</td><td>魔法属性が弱点なら対象の魔法防御力を半分にし、耐性があれば2倍にします。</td><td>武器の攻撃属性を使います。弱点なら対象の魔法防御力を半分にし、耐性があれば2倍にします。</td></tr>
+<tr><th scope="row">防御を貫く条件</th><td><code>攻撃値 &gt; 対象の防御力</code></td><td><code>魔法攻撃値 &gt; 対象の魔法防御力</code></td><td><code>遠距離攻撃値 &gt; 対象の魔法防御力</code></td></tr>
+<tr><th scope="row">防御を貫いたときのダメージ</th><td><code>ダメージ = 攻撃値 − 対象の防御力</code></td><td><code>ダメージ = (魔法攻撃値 − 対象の魔法防御力) × 2</code></td><td><code>ダメージ = ⌊(遠距離攻撃値 − 対象の魔法防御力) ÷ 2⌋</code></td></tr>
+<tr><th scope="row">防御を貫けないときのダメージ</th><td><code>ダメージ = ⌊攻撃値 ÷ 16⌋</code><p>約 30.52% でごく小さいダメージを与え、残りの約 69.48% 攻撃が効かなかった。</p></td><td><code>ダメージ = ⌊魔法による生命力の消費 ÷ 8⌋ × 2</code></td><td><code>ダメージ = ⌊魔法による生命力の消費 ÷ 16⌋</code><p>魔法データに記載の消費値を使います。攻撃側の生命力は減りません。</p></td></tr>
+<tr><th scope="row">会心</th><td><code>平均会心率 ≈ 攻撃側の幸運 × 0.19455%</code><p>ダメージが2倍。</p></td><td>会心は発生しない</td><td>会心は発生しない</td></tr>
+<tr><th scope="row">攻撃範囲</th><td>対象は1体。距離は 1 マス。弓は武器の射程に従う。</td><td>魔法に応じて複数の対象に作用する。</td><td>対象は1体。距離は 2 マス以上。武器の射程が上限。</td></tr>
+<tr><th scope="row">生命力の消費</th><td>消費なし</td><td>魔法ごとの設定値を引きます。下の「生命力の消費」を参照。</td><td>消費なし</td></tr>
+<tr><th scope="row">反撃</th><td>最大 5 回攻撃します。各攻撃後、防御側が生存し、攻撃側が射程内にいれば反撃します。</td><td>1回の詠唱につき攻撃は1回です。防御側が生存し、術者が射程内にいれば1回反撃します。</td><td>最大 5 回攻撃します。各攻撃後、防御側が生存し、攻撃側が射程内にいれば反撃します。</td></tr>
+</tbody></table></div>
+<h3 class="formula-effect-heading">その他の魔法効果</h3>
+<div class="table-responsive formula-table formula-effect-table"><table><thead><tr><th scope="col">項目</th><th scope="col">効果と計算</th></tr></thead><tbody>
+<tr><th scope="row">生命力の消費</th><td>詠唱前に1回、対象への攻撃ごとにさらに1回引きます。<br><code>他の効果がない場合：最終生命力 = (元の生命力 − (対象数 + 1) × 魔法の消費量) mod 65536</code><p>減算で 0 以下になると 16 ビットの値が折り返します。たとえば元の生命力 70、消費 30、影響 2 人に使うと、結果は 65516。</p></td></tr>
+<tr><th scope="row">回復</th><td><code>回復量 = 魔法の威力 × 288 + ⌊術者の魔力 ÷ 4⌋ + (861～1116)</code><p>休息、治療、回復、治癒、恩恵などの魔法に適用されます。回復後の生命力は最大値を超えません。</p></td></tr>
+<tr><th scope="row">能力変化<br><small>攻撃力・防御力<br>魔力・魔法防御力</small></th><td><code>変化量 = ⌊(魔法の威力 × 32 + ⌊術者の魔力 ÷ 4⌋ + (109～620)) ÷ 4⌋</code></td></tr>
+<tr><th scope="row">能力変化<br><small>敏捷さ・幸運</small></th><td><code>変化量 = 魔法の威力 + ⌊術者の魔力 ÷ 512⌋ + (6～21)</code><p>上昇は能力の上限までで、低下しても最低 1 ポイント。</p></td></tr>
+</tbody></table></div>
+<p class="formula-note">式の角括弧内の範囲から、毎回整数を1つ抽選します。</p>
+</section>
+<section class="formula-section" data-formula-section="" id="formula-experience" data-formula-label="経験値と所持金">
+<h2>経験値と所持金</h2>
+<div class="formula-block"><h3>経験値</h3><ul><li>自分から攻撃した場合の加算： <code>⌊その敵の経験値 ÷ 32⌋ × 攻防の回数</code>，最多 5 回。ミスや防がれた攻撃も数えます。反撃は数えません。</li><li>魔法を使うと、その魔法の「威力」の値を加算します。</li><li>敵を倒すと、その敵の撃破経験値を全量加算します。</li></ul><p>戦闘後、参戦キャラクターの現在の職業に経験値が入ります。必要経験値に達するとレベルが上がり、余った経験値は繰り越されます。</p></div>
+<div class="formula-block"><h3>所持金</h3><p>敵を倒すと所持金を獲得します。金額は敵一覧を参照してください。</p></div>
+</section>
+</section></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</section>
+<section id="worldPanel" hidden=""><div class="section-heading"><h2>地図</h2><nav class="world-half-switch btn-group" role="group" aria-label="世界地図を切り替える"><button data-world="1" class="selected" aria-pressed="true">前半の世界</button><button data-world="2" aria-pressed="false">後半の世界</button></nav></div><div class="world-layout"><div class="world-map" id="worldMap"></div><div id="locationInfo" class="location-info"></div></div></section>
+<section id="battlesPanel" hidden=""><div id="fieldViewer"></div></section>
+<section id="savePanel" class="save-panel" hidden=""></section>
+<noscript><p>本文とリンクはそのまま閲覧できます。ストーリーの再生、検索、並べ替え、地図の操作には JavaScript が必要です。</p></noscript></main></div>
+<template id="rewardTemplate"><h2></h2><div class="reward-items"></div></template>
+<template id="rewardItemTemplate"><article class="reward-item"><span class="item-icon item-sprite" role="img"></span><span data-label=""></span></article></template>
+<template id="partyMemberTemplate"><button class="reward-item party-member"><span data-portrait=""></span><span data-label=""></span></button></template>
+<template id="classUnlockLabelTemplate"><small data-class-name="">転職先<br></small></template>
+<template id="moneyTemplate"><h2>所持金を獲得</h2><p class="money-change"></p></template>
+<template id="choiceTemplate"><h2>選択してください</h2><div class="choices"><button class="primary"></button><button></button></div></template>
+
+<script src="assets/loader.js?v=80ace7389aa6"></script></body></html>
