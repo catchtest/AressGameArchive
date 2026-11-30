@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="ja"><head><base href="../">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="《アレス王の物語》セーブデータ編集。セーブデータを読み込み、キャラクターの能力、職業、装備、所持金、所持アイテムを編集できます。">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link id="canonicalLink" rel="canonical" href="https://catchtest.github.io/AressGameArchive/ja/save/">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="アレス王の物語 攻略・データ集">
+  <meta property="og:title" content="セーブデータ編集｜アレス王の物語 攻略・データ集">
+  <meta property="og:description" content="《アレス王の物語》セーブデータ編集。セーブデータを読み込み、キャラクターの能力、職業、装備、所持金、所持アイテムを編集できます。">
+  <meta property="og:url" content="https://catchtest.github.io/AressGameArchive/ja/save/">
+  <meta property="og:image" content="https://catchtest.github.io/AressGameArchive/assets/scenes/SEEN59.webp">
+  <meta property="og:image:alt" content="アレス王の物語の主な登場人物">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="セーブデータ編集｜アレス王の物語 攻略・データ集">
+  <meta name="twitter:description" content="《アレス王の物語》セーブデータ編集。セーブデータを読み込み、キャラクターの能力、職業、装備、所持金、所持アイテムを編集できます。">
+  <meta name="twitter:image" content="https://catchtest.github.io/AressGameArchive/assets/scenes/SEEN59.webp">
+  <title>セーブデータ編集｜アレス王の物語 攻略・データ集</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon.png?v=04d3b7581421">
+
+  <style>
+    @font-face {
+      font-family: "Noto Serif JP";
+      src: url("assets/fonts/heading.woff2?v=db5deafc6447") format("woff2");
+      font-weight: 600;
+      font-display: swap;
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/site.css?v=d13c22fe724e">
+<link rel="stylesheet" href="../assets/save-editor.css?v=a865425f9138"><link rel="alternate" hreflang="zh-Hant" href="https://catchtest.github.io/AressGameArchive/save/"><link rel="alternate" hreflang="ja" href="https://catchtest.github.io/AressGameArchive/ja/save/"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"セーブデータ編集｜アレス王の物語 攻略・データ集","description":"《アレス王の物語》セーブデータ編集。セーブデータを読み込み、キャラクターの能力、職業、装備、所持金、所持アイテムを編集できます。","url":"https://catchtest.github.io/AressGameArchive/ja/save/","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"アレス王の物語 攻略・データ集","url":"https://catchtest.github.io/AressGameArchive/ja/"}}</script></head>
+<body data-page-section="save" data-page-setting="" class="" data-section="save" data-seo-route="{&quot;path&quot;:&quot;save/&quot;,&quot;label&quot;:&quot;セーブデータ編集&quot;,&quot;section&quot;:&quot;save&quot;,&quot;page&quot;:&quot;save/&quot;,&quot;url&quot;:&quot;save/&quot;}"><div class="app"><aside id="sidebar"><button id="toggleSidebar" class="sidebar-toggle" aria-controls="sidebar" aria-expanded="true" title="サイドバーを閉じる">‹</button><a id="homeLink" class="brand" href="./" aria-label="トップへ戻る" data-seo-link=""><span class="brand-english">The Story of<br><strong>King Aress</strong></span></a><div class="subtitle">アレス王の物語 攻略・データ集</div><nav id="storyCategories" class="story-categories btn-group" aria-label="ストーリー分類" hidden=""><a data-story-group="main" class="selected seo-link" aria-pressed="true" href="story/" data-seo-link="">メインストーリー</a><a data-story-group="side" aria-pressed="false" class="seo-link" href="story/?event=71&amp;group=side" data-seo-link="">各地のイベント</a></nav><nav id="battleCategories" class="story-categories btn-group" aria-label="戦闘の分類" hidden=""><a data-battle-group="main" class="selected seo-link" aria-pressed="true" href="battles/" data-seo-link="">メインストーリーの戦闘</a><a data-battle-group="repeat" aria-pressed="false" class="seo-link" href="battles/?field=FLD044.DAT" data-seo-link="">繰り返し戦闘</a></nav><div id="eventList" aria-label="ストーリーと地名の一覧"></div></aside>
+<div id="compactMenuScrim" class="compact-menu-scrim" aria-hidden="true"></div>
+<main><header class="top-banner"><button type="button" id="compactSidebarToggle" class="compact-sidebar-toggle" aria-expanded="false" aria-controls="sidebar" aria-label="サイドバーを開く" title="サイドバーを開く"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v14H4zM10 5v14M6.5 9h1M6.5 12h1M6.5 15h1"></path></svg></button><button type="button" id="compactMenuToggle" class="compact-menu-toggle" aria-expanded="false" aria-controls="mainNav" aria-label="サイトメニュー">
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"></path></svg><span id="compactMenuCurrent" class="compact-menu-current" data-home-label="トップ" aria-hidden="true">セーブデータ編集</span>
+</button><nav id="mainNav" class="site-nav" aria-label="サイトメニュー"><a href="flow/" data-section="settings" data-setting-section="flow" class="" data-seo-link="">攻略手順</a><a href="story/" data-section="story" class="" data-seo-link="">ストーリー</a><a href="world/" data-section="world" class="" data-seo-link="">地図</a><a href="shops/" data-section="settings" data-setting-section="shops" class="" data-seo-link="">ショップ</a><a href="battles/" data-section="battles" class="" data-seo-link="">戦闘</a><a href="equipment/" data-section="settings" data-setting-section="equipment" class="" data-seo-link="">装備</a><a href="items/" data-section="settings" data-setting-section="items" class="" data-seo-link="">アイテム</a><a href="characters/" data-section="settings" data-setting-section="characters" class="" data-seo-link="">キャラクター</a><a href="enemies/" data-section="settings" data-setting-section="enemies" class="" data-seo-link="">敵</a><a href="spells/" data-section="settings" data-setting-section="spells" class="" data-seo-link="">魔法</a><a href="classes/" data-section="settings" data-setting-section="classes" class="" data-seo-link="">職業</a><a href="races/" data-section="settings" data-setting-section="races" class="" data-seo-link="">種族</a><a href="formula/" data-section="settings" data-setting-section="formula" class="" data-seo-link="">計算式</a><a href="save/" data-section="save" class="selected" aria-current="page" data-seo-link="">セーブデータ編集</a></nav><nav id="siteLanguages" class="site-languages" aria-label="サイトの言語を切り替える"><a href="../save/" data-language-root="../" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a><span lang="ja" aria-current="page">日本語</span></nav></header><div id="runtimeStatus" role="status" class="dialogue" hidden=""></div>
+<section id="homePanel" class="home-panel" hidden=""><div class="home-hero"><img class="home-scene" alt="アレス王の物語の主な登場人物" fetchpriority="high" decoding="async" data-src="../assets/scenes/SEEN59.webp"><img class="home-title-zh" alt="アレス王の物語" data-src="assets/title/TITL_JA.webp">
+<section id="homeInfo" class="home-info" aria-label="ゲーム情報">
+<dl>
+ <div><dt>原題</dt><dd>アレス王の物語</dd></div>
+ <div><dt>開発元</dt><dd>Gust（ガスト）</dd></div>
+ <div><dt>発売日</dt><dd>1994 年 3 月 18 日</dd></div>
+ <div><dt>対応機種</dt><dd>NEC PC-9801</dd></div>
+ <div><dt>ジャンル</dt><dd>ターン制シミュレーションRPG</dd></div>
+ <div><dt>繁体字中国語版</dt><dd>1996 年 · DOS</dd></div>
+ <div><dt>中国語版発売元</dt><dd>松崗電腦</dd></div>
+ <div><dt>サイト制作</dt><dd><a href="https://home.gamer.com.tw/artwork.php?sn=6409243">蕭雲</a></dd></div>
+</dl>
+</section>
+</div></section>
+<div id="storyWorkspace" hidden="">
+<section id="storyPanel"><div class="story-stage"><div class="stage" id="stage" tabindex="0" aria-label="ストーリー画面。クリックまたはスペースキーで進む"><div class="empty-scene" id="emptyScene" hidden=""><span>The Story of<br><b>King Aress</b></span></div><img id="scene" class="scene" alt="SEEN58.GZO"><div id="mapBackdrop" class="world-map story-map-backdrop" aria-label="地図の背景" hidden="" data-story-backdrop="1/0"></div><div id="conversationLayer" class="conversation-layer"><div id="portraitRow" class="portrait-row" hidden=""><i id="leftFace" class="portrait" role="img" aria-label="左側の顔グラフィック" hidden=""></i><i id="rightFace" class="portrait" role="img" aria-label="右側の顔グラフィック" hidden=""></i></div><div id="dialogue" class="dialogue" role="button" tabindex="0" aria-label="左クリックまたは → で進む。右クリックまたは ← で戻る" hidden=""><div class="speech"><div id="speaker" class="speaker"></div><div id="body" class="body" aria-live="polite"><div id="dialogueText"></div></div></div></div><div id="rewardPanel" class="reward-panel" hidden=""></div></div><div id="interlude" class="interlude" hidden=""></div><div id="storyBattleLink" class="story-battle-link" hidden=""></div></div></div><div class="story-bottom-bar" style="--story-progress: 4.3478260869565215%;"><span id="storyProgress" class="story-progress-accessible" role="progressbar" aria-label="この場面の進行状況" aria-valuemin="0" aria-valuemax="100" aria-valuenow="4"></span><div class="nav"><button id="restart" class="restart-button" title="場面の先頭に戻る（Home キー）" aria-label="場面の先頭に戻る"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="3" height="14" rx="1"></rect><path d="M19 5 8 12 19 19Z"></path></svg></button><div class="story-button-group" role="group" aria-label="ストーリーの操作"><button id="prev" title="前へ" aria-label="前へ" disabled="">◀</button><button id="next" title="次へ（End キーで最後へ）" aria-label="次へ">▶</button></div></div><div class="story-bottom-status"><div class="condition-banner" id="conditionBanner" role="status"></div></div></div></section></div>
+<section id="settingsPanel" class="settings" hidden=""><div class="section-heading settings-heading"><h2 id="settingsTitle">計算式</h2><input id="settingsFilter" type="search" placeholder="このカテゴリを検索" aria-label="このカテゴリを検索" hidden=""><div id="shopViewSwitch" class="shop-view-switch btn-group" role="group" aria-label="ショップメニュー" hidden=""><a class="selected seo-link" data-shop-view="products" aria-pressed="true" href="shops/?town=0&amp;shop=products" data-seo-link="">商品</a><a data-shop-view="lottery" aria-pressed="false" class="seo-link" href="shops/?town=0&amp;shop=lottery" data-seo-link="">くじ引き (1,500G)</a></div></div><div id="settingsContent"><section id="flow" hidden=""></section><section id="equipment" hidden=""></section><section id="items" hidden=""></section><section id="characters" hidden=""></section><section id="enemies" hidden=""></section><section id="spells" hidden=""></section><section id="classes" hidden=""></section><section id="races" hidden=""></section><section id="shops" hidden=""></section><section id="formula"></section></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</section>
+<section id="worldPanel" hidden=""><div class="section-heading"><h2>地図</h2><nav class="world-half-switch btn-group" role="group" aria-label="世界地図を切り替える"><button data-world="1" class="selected" aria-pressed="true">前半の世界</button><button data-world="2" aria-pressed="false">後半の世界</button></nav></div><div class="world-layout"><div class="world-map" id="worldMap"></div><div id="locationInfo" class="location-info"></div></div></section>
+<section id="battlesPanel" hidden=""><div id="fieldViewer"></div></section>
+<section id="savePanel" class="save-panel" data-rendered="true">
+      <div class="save-header-row section-heading">
+          <div class="save-title-box">
+            <h1>セーブデータ編集</h1>
+          </div>
+          <div class="save-action-group">
+            <input type="file" id="saveFileInput" accept=".PRJ,.prj" hidden="">
+            <button id="btnUploadSave" class="btn-subtle" title="パソコンの ARESS*.PRJ ファイルを読み込む">.PRJ ファイルを選択</button>
+            <button id="btnLoadSample1" class="btn-subtle" title="サンプルを読み込む（ランフル村）">サンプルを読み込む</button>
+            <button id="btnLoadSample0" class="btn-subtle" title="ゲーム開始時のセーブデータを読み込む">初期データを読み込む</button>
+            <button id="btnDownloadSave" class="btn-gold" title="指定したスロット名でダウンロード">セーブデータをダウンロード (.PRJ)</button>
+          </div>
+        </div>
+
+      <div class="save-top-card">
+        <!-- セーブデータの概要 -->
+        <div class="save-meta-grid">
+          <div class="meta-field">
+            <label for="inputSaveSlot">セーブスロット</label>
+            <div class="meta-input-group"><select id="inputSaveSlot"><option value="1" selected="">1 番</option><option value="2">2 番</option><option value="3">3 番</option><option value="4">4 番</option><option value="5">5 番</option></select></div>
+          </div>
+          <div class="meta-field">
+            <label>セーブデータ名</label>
+            <div class="meta-input-group">
+              <input type="text" id="inputSaveTitle" maxlength="18" placeholder="セーブデータ名を入力">
+            </div>
+          </div>
+
+          <div class="meta-field">
+            <div class="save-money-heading"><label>所持金</label><button id="btnMaxMoney" class="btn-subtle" title="所持金を上限に設定 65535G">上限まで</button></div>
+            <div class="meta-input-group"><input type="number" id="inputSaveMoney" min="0" max="65535" placeholder="0"></div>
+          </div>
+
+          <div class="meta-field">
+            <label>神殿への寄付回数</label>
+            <div class="meta-input-group">
+              <input type="number" id="inputSaveDonation" min="0" max="99" placeholder="0">
+            </div>
+          </div>
+
+          <div class="meta-field meta-progress">
+            <label>メインストーリーの進行度</label>
+            <div class="meta-input-group">
+              <select id="inputSaveProgress"><option value="0" selected="">0 — オークの森</option><option value="1">1 — 山賊の谷</option><option value="2">2 — 谷間</option><option value="3">3 — ネオリア村 · 初訪</option><option value="4">4 — ミネバの町</option><option value="5">5 — ネオリア村 · 2回目の訪問</option><option value="6">6 — 盗賊の砦</option><option value="7">7 — ネオリア村 · 3回目の訪問</option><option value="8">8 — 神殿</option><option value="9">9 — 古戦場</option><option value="10">10 — ニカムス村 · 初訪</option><option value="11">11 — 岩場</option><option value="12">12 — 砂丘</option><option value="13">13 — 砂漠の街道</option><option value="14">14 — 赤色砂漠</option><option value="15">15 — ガスニル城</option><option value="16">16 — ニカムス村 · 2回目の訪問</option><option value="17">17 — 砂漠</option><option value="18">18 — トルーソー郊外 · 初訪</option><option value="19">19 — オムニア村</option><option value="20">20 — グールの森</option><option value="21">21 — ローファ村</option><option value="22">22 — ニスバル山</option><option value="23">23 — トルーソー郊外 · 2回目の訪問</option><option value="24">24 — トルーソー城</option><option value="25">25 — ダキレウス国境 · 初訪</option><option value="26">26 — ニカオの港町</option><option value="27">27 — ロプロア港</option><option value="28">28 — アムスの館</option><option value="29">29 — ロプロア島火口</option><option value="30">30 — 火山の洞窟</option><option value="31">31 — ダキレウス国境 · 2回目の訪問</option><option value="32">32 — 南端の砦</option><option value="33">33 — ヌール川</option><option value="34">34 — 平原</option><option value="35">35 — ダウレス村</option><option value="36">36 — ダキレウス城門</option><option value="37">37 — ダキレウス城</option><option value="38">38 — 黄金の山</option><option value="39">39 — ゴンドア村</option><option value="40">40 — ニカール砦</option><option value="41">41 — 沼地</option><option value="42">42 — チェニスの町</option><option value="43">43 — カトア神殿</option><option value="44">44 — ゴブリンの巣</option><option value="45">45 — ゾルゾの町</option><option value="46">46 — ゾルゾ砦</option><option value="47">47 — ウカナジア城 · 初訪</option><option value="48">48 — トルア橋 · 初訪</option><option value="49">49 — ウカナジア城 · 2回目の訪問</option><option value="50">50 — 山小屋</option><option value="51">51 — トルア橋 · 2回目の訪問</option><option value="52">52 — バクストン砦</option><option value="53">53 — ドルア山</option><option value="54">54 — ヴェスパ国境</option><option value="55">55 — ラーナの町</option><option value="56">56 — ラチェスタ湖</option><option value="57">57 — 森の入り口</option><option value="58">58 — ヴェスパの森 · 初訪</option><option value="59">59 — ヴェスパ峠</option><option value="60">60 — ニアス地下神殿</option><option value="61">61 — 水竜の館</option><option value="62">62 — 伝説の街 · 初訪</option><option value="63">63 — 古代の洞窟</option><option value="64">64 — 伝説の街 · 2回目の訪問</option><option value="65">65 — ヴェスパの森 · 2回目の訪問</option><option value="66">66 — ヴェスパニア城 · 進入</option><option value="67">67 — ヴェスパニア城 · 戦闘1</option><option value="68">68 — ヴェスパニア城 · 戦闘2</option><option value="69">69 — ヴェスパニア城 · 戦闘3</option><option value="70">70 — ヴェスパニア城 · 戦闘4</option><option value="71">71 — メインストーリー終了</option></select>
+            </div>
+
+          </div>
+        </div>
+
+
+      </div>
+
+      <div class="save-edit-toolbar">
+      <nav class="save-edit-tabs btn-group" aria-label="編集項目を切り替える">
+        <button data-save-edit="characters" class="selected" aria-pressed="true" aria-controls="saveCharactersPane">キャラクター</button>
+        <button data-save-edit="inventory" aria-pressed="false" aria-controls="saveInventoryPane">アイテム</button>
+      </nav>
+      <div id="saveCharacterFilters" class="save-character-toolbar">
+        <div class="roster-tabs btn-group" role="group" aria-label="キャラクターの状態を絞り込む">
+          <button class="roster-tab selected" data-tab="party" aria-pressed="true">加入済み (<span id="tabPartyNum">3</span>)</button>
+          <button class="roster-tab" data-tab="dead" aria-pressed="false">死亡 (<span id="tabDeadNum">0</span>)</button>
+          <button class="roster-tab" data-tab="nonparty" aria-pressed="false">未加入 (<span id="tabNonPartyNum">61</span>)</button>
+          <button class="roster-tab" data-tab="all" aria-pressed="false">すべてのキャラクター (64)</button>
+        </div>
+        <input type="search" id="rosterSearch" class="roster-search" placeholder="キャラクターを検索 / 職業">
+      </div>
+      <div id="saveInventoryFilters" class="save-inventory-toolbar" hidden="">
+        <input id="inventorySearch" type="search" placeholder="アイテムを検索" aria-label="アイテム名や説明で検索">
+        <select id="inventoryCategory" aria-label="アイテムのカテゴリで絞り込む"><option value="" selected="">すべてのカテゴリ</option><option>剣</option><option>刀</option><option>斧</option><option>槍</option><option>ランス</option><option>弓</option><option>ロッド</option><option>杖</option><option>鎧</option><option>服・衣</option><option>ローブ</option><option>盾</option><option>小手</option><option>腕輪</option><option>ピアス</option><option>首飾り</option><option>バンダナ</option><option>指輪</option><option>ベルト</option><option>マント</option><option>傷薬</option><option>秘薬</option><option>その他・イベントアイテム</option></select>
+        <button id="btnResetInventoryFilters">絞り込みを解除</button>
+        <button id="btnClearInventory">絞り込んだアイテムを削除</button>
+      </div>
+      </div>
+      <section id="saveCharactersPane" aria-label="キャラクターを編集">
+      <!-- キャラクターの絞り込みと一括操作 -->
+      <div class="save-roster-toolbar">
+        <div class="roster-quick-tools">
+          <button id="btnMaxPartyStats" class="btn-subtle" title="パーティー全員の基礎能力を上限に設定">全員の能力を最大にする</button>
+          <button id="btnMaxPartyClasses" class="btn-subtle" title="パーティー全員の職業を解放し、レベルを上げる 25 レベル">全員・全職業を最大レベルにする</button>
+        </div>
+      </div>
+
+      <!-- キャラクターカード一覧 -->
+      <div id="saveCharGrid" class="save-char-grid">
+        <article class="save-char-card in-party" data-char-id="0" tabindex="0" role="button" aria-label="編集アレス">
+          <div class="card-top">
+            <div class="card-portrait-wrap">
+              <i class="sprite-image portrait-sprite" role="img" aria-label="アレス" style="--sprite-image:url(&quot;portraits/FACE_SPRITE.webp&quot;);--sprite-size:1600% 1300%;--sprite-position:0% 0%"></i>
+            </div>
+            <div class="card-title-wrap">
+              <h3 class="card-char-name">アレス</h3>
+              <div class="card-char-meta">
+                <span>Lv.0</span>
+                <span>貴族系</span>
+
+              </div>
+            </div>
+          </div>
+
+          <div class="card-stat-bars">
+            <div class="card-stat-row">
+              <span class="card-stat-lbl">生命力</span>
+              <span class="card-stat-val">6,682</span>
+            </div>
+            <div class="card-stat-row">
+              <span class="card-stat-lbl">攻撃力</span>
+              <span class="card-stat-val">1,015</span>
+            </div>
+            <div class="card-stat-row">
+              <span class="card-stat-lbl">防御力</span>
+              <span class="card-stat-val">775</span>
+            </div>
+            <div class="card-stat-row">
+              <span class="card-stat-lbl">魔力</span>
+              <span class="card-stat-val">60</span>
+            </div>
+            <div class="card-stat-row">
+              <span class="card-stat-lbl">魔法防御力</span>
+              <span class="card-stat-val">36</span>
+            </div>
+            <div class="card-stat-row">
+              <span class="card-stat-lbl">移動力</span>
+              <span class="card-stat-val">3</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="save-char-card in-party" data-char-id="1" tabindex="0" role="button" aria-label="編集カシス">
+          <div class="card-top">
+            <div class="card-portrait-wrap">
+              <i class="sprite-image portrait-sprite" role="img" aria-label="カシス" style="--sprite-image:url(&quot;portraits/FACE_SPRITE.webp&quot;);--sprite-size:1600% 1300%;--sprite-position:6.666666666666667% 0%"></i>
+            </div>
+            <div class="card-title-wrap">
+              <h3 class="card-char-name">カシス</h3>
+              <div class="card-char-meta">
+                <span>Lv.0</span>
+                <span>弓兵系</span>
+
+              </div>
+            </div>
+          </div>
+
+          <div class="card-stat-bars">
+            <div class="card-stat-row">
+              <span class="card-stat-lbl">生命力</span>
+              <span class="card-stat-val">5,911</span>
+            </div>
+            <div class="card-stat-row">
+              <span class="card-stat-lbl">攻撃力</span>
+              <span class="card-stat-val">767</span>
+            </div>
+            <div class="card-stat-row">
+              <span class="card-stat-lbl">防御力</span>
+              <span class="card-stat-val">773</span>
+            </div>
+            <div class="card-stat-row">
+              <span class="card-stat-lbl">魔力</span>
+              <span class="card-stat-val">46</span>
+            </div>
+            <div class="card-stat-row">
+              <span class="card-stat-lbl">魔法防御力</span>
+              <span class="card-stat-val">31</span>
+            </div>
+            <div class="card-stat-row">
+              <span class="card-stat-lbl">移動力</span>
+              <span class="card-stat-val">1</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="save-char-card in-party" data-char-id="2" tabindex="0" role="button" aria-label="編集トムソン">
+          <div class="card-top">
+            <div class="card-portrait-wrap">
+              <i class="sprite-image portrait-sprite" role="img" aria-label="トムソン" style="--sprite-image:url(&quot;portraits/FACE_SPRITE.webp&quot;);--sprite-size:1600% 1300%;--sprite-position:13.333333333333334% 0%"></i>
+            </div>
+            <div class="card-title-wrap">
+              <h3 class="card-char-name">トムソン</h3>
+              <div class="card-char-meta">
+                <span>Lv.0</span>
+                <span>歩兵系</span>
+
+              </div>
+            </div>
+          </div>
+
+          <div class="card-stat-bars">
+            <div class="card-stat-row">
+              <span class="card-stat-lbl">生命力</span>
+              <span class="card-stat-val">7,196</span>
+            </div>
+            <div class="card-stat-row">
+              <span class="card-stat-lbl">攻撃力</span>
+              <span class="card-stat-val">1,047</span>
+            </div>
+            <div class="card-stat-row">
+              <span class="card-stat-lbl">防御力</span>
+              <span class="card-stat-val">783</span>
+            </div>
+            <div class="card-stat-row">
+              <span class="card-stat-lbl">魔力</span>
+              <span class="card-stat-val">45</span>
+            </div>
+            <div class="card-stat-row">
+              <span class="card-stat-lbl">魔法防御力</span>
+              <span class="card-stat-val">32</span>
+            </div>
+            <div class="card-stat-row">
+              <span class="card-stat-lbl">移動力</span>
+              <span class="card-stat-val">2</span>
+            </div>
+          </div>
+        </article>
+      </div>
+      </section>
+
+      <section id="saveInventoryPane" aria-label="所持アイテムを編集" hidden="">
+        <div class="save-inventory-add">
+          <select id="inventoryItem" aria-label="追加するアイテムを選択"></select>
+          <input id="inventoryAddCount" type="number" min="1" max="720" value="1" aria-label="追加する個数">
+          <button id="btnAddInventory">＋ 追加</button>
+        </div>
+        <div id="saveInventoryList" class="save-inventory-list"></div>
+      </section>
+
+      <!-- キャラクター詳細パネル -->
+      <div id="saveDropzone" class="save-drop-overlay" hidden=""><div><strong>ドロップして読み込む</strong><p>ARESS*.PRJ ファイルをこの画面にドラッグ</p></div></div>
+      <div id="saveDrawer" class="save-drawer-scrim" hidden="">
+        <div id="saveDrawerPanel" class="save-drawer-panel" role="dialog" aria-modal="true" aria-label="キャラクターを編集"></div>
+      </div>
+    </section>
+<noscript><p>本文とリンクはそのまま閲覧できます。ストーリーの再生、検索、並べ替え、地図の操作には JavaScript が必要です。</p></noscript></main></div>
+<template id="rewardTemplate"><h2></h2><div class="reward-items"></div></template>
+<template id="rewardItemTemplate"><article class="reward-item"><span class="item-icon item-sprite" role="img"></span><span data-label=""></span></article></template>
+<template id="partyMemberTemplate"><button class="reward-item party-member"><span data-portrait=""></span><span data-label=""></span></button></template>
+<template id="classUnlockLabelTemplate"><small data-class-name="">転職先<br></small></template>
+<template id="moneyTemplate"><h2>所持金を獲得</h2><p class="money-change"></p></template>
+<template id="choiceTemplate"><h2>選択してください</h2><div class="choices"><button class="primary"></button><button></button></div></template>
+
+
+
+<script src="assets/scripts/site-data.js?v=921920863d03" defer=""></script><script src="assets/scripts/locale.js?v=bd86ff46746e" defer=""></script><script src="../assets/scripts/loader.js?v=3cb5cfe058d0" defer=""></script></body></html>
