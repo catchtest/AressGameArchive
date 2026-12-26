@@ -62,10 +62,10 @@
           <button class="roster-tab" data-tab="nonparty" aria-pressed="false">${AressText.m71a1f1c82c} (<span id="tabNonPartyNum">0</span>)</button>
           <button class="roster-tab" data-tab="all" aria-pressed="false">${AressText.m2878fe5864} (64)</button>
         </div>
-        <input type="search" id="rosterSearch" class="roster-search" placeholder="${AressText.m7a66be6313}">
+        <input type="search" id="rosterSearch" aria-keyshortcuts="/" class="roster-search" placeholder="${AressText.m7a66be6313}">
       </div>
       <div id="saveInventoryFilters" class="save-inventory-toolbar" hidden>
-        <input id="inventorySearch" type="search" placeholder="${AressText.ma96c816caf}" aria-label="${AressText.m261d1c5e34}">
+        <input id="inventorySearch" type="search" aria-keyshortcuts="/" placeholder="${AressText.ma96c816caf}" aria-label="${AressText.m261d1c5e34}">
         <select id="inventoryCategory" aria-label="${AressText.m6f1249bcea}"><option value="">${AressText.m5de8adf783}</option>${[...new Set(Object.values(l.ITEM_RULES).filter(t=>!t[1]).map(t=>t[4]))].map(t=>`<option>${b(t)}</option>`).join("")}</select>
         <button id="btnResetInventoryFilters">${AressText.mb9465bfd2f}</button>
         <button id="btnClearInventory">${AressText.m063eb2b20e}</button>
